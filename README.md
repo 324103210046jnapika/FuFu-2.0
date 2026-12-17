@@ -2,8 +2,8 @@
 
 **FuFu 2.0** is a browser-based interactive condensed-glass studio built with React, TypeScript, HTML Canvas 2D physics, and local MediaPipe hand tracking. Place a photograph, local video clip, or live camera feed behind layered glass condensation, wipe away the mist with mouse, touch, or contactless webcam hand gestures, write typographic notes directly onto the glass, and restore fog naturally using manual controls, breath acoustics, or a session-gated open-palm gesture.
 
-- **Live Production App (Vercel)**: *(pending Vercel authentication & deployment)*
-- **GitHub Repository**: *(pending GitHub authentication & repository creation: `FuFu-2.0`)*
+- **Live Production App (Vercel)**: https://fufu-2-0.vercel.app
+- **GitHub Repository**: https://github.com/324103210046jnapika/FuFu-2.0
 
 ---
 
