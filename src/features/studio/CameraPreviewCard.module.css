@@ -1,0 +1,241 @@
+.card {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: var(--z-hud);
+  width: 212px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-dense);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: var(--blur-md);
+  box-shadow:
+    inset 0 1px 0 var(--specular-soft),
+    var(--shadow-glass-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardCollapsed {
+  width: auto;
+  min-width: 176px;
+}
+
+.hidden {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.cardCollapsed .header {
+  border-bottom: none;
+}
+
+.statusCluster {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.liveDotActive {
+  background: #d8e2ef;
+  box-shadow: 0 0 0 3px rgba(216, 226, 239, 0.16);
+}
+
+.liveDotError {
+  background: #c98888;
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.miniBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) var(--ease-cinematic);
+}
+
+.miniBtn:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.miniBtnActive {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #050709;
+  overflow: hidden;
+}
+
+.viewportHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.videoMirrored {
+  transform: scaleX(-1);
+}
+
+.stateOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  text-align: center;
+  background: rgba(8, 10, 14, 0.86);
+}
+
+.stateLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.spinner {
+  animation: fufu-spin 1s linear infinite;
+}
+
+@keyframes fufu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorBox {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.errorText {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.errorActions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.actionPill {
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.7rem;
+  color: var(--color-text-primary);
+}
+
+.actionPill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.6rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.gesturePill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fpsTag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.noticeBar {
+  padding: 0.32rem 0.6rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.66rem;
+  color: var(--accent-frost);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 767px) {
+  .card {
+    top: 0.65rem;
+    right: 0.65rem;
+    width: 152px;
+  }
+
+  .cardCollapsed {
+    width: auto;
+    min-width: 140px;
+  }
+}

@@ -1,0 +1,224 @@
+.topbar {
+  position: relative;
+  z-index: var(--z-hud);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 58px;
+  padding: 0 1.5rem;
+  background: var(--color-bg-cream);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 36px;
+  padding: 0.25rem 0.55rem 0.25rem 0.2rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) var(--ease-cinematic);
+}
+
+.backButton:hover {
+  color: var(--color-text-primary);
+  background: var(--glass-bg-hover);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.brandVersion {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-bronze);
+  letter-spacing: 0.08em;
+}
+
+.centerGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.rightGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 34px;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-cinematic),
+    border-color var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) var(--ease-cinematic);
+}
+
+.controlBtn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--border-subtle);
+}
+
+.controlBtnActive {
+  color: var(--color-text-primary);
+  border-color: var(--border-strong);
+  background: var(--glass-bg-active);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-standby);
+  flex-shrink: 0;
+}
+
+.statusDotLive {
+  background: var(--accent-bronze);
+  box-shadow: 0 0 0 3px rgba(138, 107, 71, 0.18);
+}
+
+.statusDotBreath {
+  background: #6c8a6e;
+  box-shadow: 0 0 0 4px rgba(108, 138, 110, 0.24);
+}
+
+.statusDotError {
+  background: #a6544f;
+}
+
+.iconOnlyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-cinematic),
+    border-color var(--duration-fast) var(--ease-cinematic);
+}
+
+.iconOnlyBtn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--border-subtle);
+}
+
+.iconOnlyBtnActive {
+  color: var(--color-text-primary);
+  border-color: var(--border-strong);
+  background: var(--glass-bg-active);
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    grid-template-columns: auto auto;
+    padding: 0 0.85rem;
+  }
+
+  .centerGroup {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    min-height: 50px;
+    padding: 0 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .backButton {
+    gap: 0.32rem;
+    padding: 0.2rem 0.2rem 0.2rem 0.08rem;
+  }
+
+  .brandName {
+    font-size: 1.12rem;
+  }
+
+  .brandVersion {
+    font-size: 0.56rem;
+  }
+
+  .rightGroup {
+    gap: 0.28rem;
+  }
+
+  .controlLabel {
+    display: none;
+  }
+
+  .controlBtn,
+  .iconOnlyBtn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .topbar {
+    padding: 0 0.45rem;
+    gap: 0.3rem;
+  }
+
+  .brandName {
+    font-size: 1.02rem;
+  }
+
+  .rightGroup {
+    gap: 0.22rem;
+  }
+
+  .controlBtn,
+  .iconOnlyBtn {
+    width: 29px;
+    min-width: 29px;
+    height: 29px;
+    min-height: 29px;
+  }
+}

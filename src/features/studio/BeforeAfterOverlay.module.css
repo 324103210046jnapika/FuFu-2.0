@@ -1,0 +1,91 @@
+.overlayRoot {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.beforeClip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.beforeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.badgeLeft,
+.badgeRight {
+  position: absolute;
+  top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(250, 248, 243, 0.88);
+  border: 1px solid rgba(29, 27, 24, 0.12);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.badgeLeft {
+  left: 0.9rem;
+}
+
+.badgeRight {
+  right: 0.9rem;
+}
+
+.dividerTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+}
+
+.dividerLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: 0 0 0 1px rgba(29, 27, 24, 0.22);
+}
+
+.dividerKnob {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.96);
+  border: 1px solid var(--accent-bronze);
+  color: var(--accent-bronze-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(29, 27, 24, 0.22);
+  transition: transform var(--duration-fast) var(--ease-cinematic);
+}
+
+.dividerTrack:hover .dividerKnob,
+.dividerTrack:focus-visible .dividerKnob {
+  transform: scale(1.08);
+  border-color: var(--accent-bronze-deep);
+}

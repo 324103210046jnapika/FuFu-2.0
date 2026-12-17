@@ -1,0 +1,96 @@
+.section {
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  position: sticky;
+  top: 5.5rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-bronze);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.lead {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.72;
+  max-width: 40ch;
+}
+
+.ctaWrap {
+  padding-top: 0.65rem;
+}
+
+.steps {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.9rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.stepIndex {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--accent-bronze);
+  padding-top: 0.15rem;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+  color: var(--color-text-primary);
+}
+
+.stepBody {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.68;
+}
+
+@media (max-width: 959px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .stepRow {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}

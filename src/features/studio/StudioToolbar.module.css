@@ -1,0 +1,128 @@
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-panel);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: var(--blur-md);
+  box-shadow: var(--shadow-glass-md);
+}
+
+.toolGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.divider {
+  width: 22px;
+  height: 1px;
+  background: var(--border-hairline);
+  margin-block: 0.25rem;
+}
+
+.toolButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-cinematic),
+    border-color var(--duration-fast) var(--ease-cinematic),
+    color var(--duration-fast) var(--ease-cinematic);
+}
+
+.toolButton:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.toolDisabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.toolDisabled:hover {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.toolActive {
+  background: var(--glass-bg-active);
+  border-color: var(--border-strong);
+  color: var(--accent-bronze-deep);
+}
+
+.toolActive::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 2.5px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent-bronze);
+}
+
+/* Mobile bottom dock */
+@media (max-width: 767px) {
+  .toolbar {
+    flex-direction: row;
+    width: 100%;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--border-hairline);
+    background: var(--color-bg-cream);
+    box-shadow: none;
+    justify-content: space-between;
+  }
+
+  .toolGroup {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.12rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .divider {
+    width: 1px;
+    height: 20px;
+    margin-block: 0;
+    margin-inline: 0.05rem;
+    flex-shrink: 0;
+  }
+
+  .toolButton {
+    width: 34px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .toolActive::before {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: -1px;
+    width: auto;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .toolButton {
+    width: 31px;
+    height: 34px;
+  }
+}

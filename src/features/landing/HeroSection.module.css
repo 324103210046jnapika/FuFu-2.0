@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  padding-block: clamp(2.75rem, 5.5vw, 5.25rem) clamp(3.75rem, 6.5vw, 5.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.25rem, 4.5vw, 4.75rem);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.overline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.titleItalic {
+  font-style: italic;
+  color: var(--accent-bronze);
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.72;
+  color: var(--color-text-secondary);
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 0.35rem;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 0.2rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    color var(--duration-base) var(--ease-cinematic),
+    border-color var(--duration-base) var(--ease-cinematic);
+}
+
+.secondaryLink:hover {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--accent-bronze);
+}
+
+.metaRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.4rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border-hairline);
+  width: 100%;
+  max-width: 560px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-muted);
+}
+
+.metaValue {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 959px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .metaRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,15 @@
+.panel {
+  position: relative;
+  background: var(--glass-bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--blur-md);
+  box-shadow:
+    inset 0 1px 0 var(--specular-soft),
+    var(--shadow-glass-md);
+}
+
+.elevated {
+  background: var(--glass-bg-dense);
+  border-color: var(--border-subtle);
+}

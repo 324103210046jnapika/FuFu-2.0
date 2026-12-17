@@ -1,0 +1,6 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  z-index: 1;
+}

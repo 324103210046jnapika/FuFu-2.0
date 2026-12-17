@@ -1,0 +1,102 @@
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  min-width: 248px;
+  max-width: min(320px, calc(100% - 2rem));
+  padding: 0.62rem 0.9rem 0.68rem;
+  border-radius: var(--radius-md);
+  background: rgba(252, 249, 244, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(29, 27, 24, 0.14);
+  box-shadow:
+    0 12px 32px rgba(29, 27, 24, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  color: var(--color-text-primary);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.badgeActive {
+  border-color: rgba(138, 107, 71, 0.48);
+  box-shadow:
+    0 14px 36px rgba(29, 27, 24, 0.14),
+    0 0 0 1px rgba(138, 107, 71, 0.12);
+}
+
+.topRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-bronze);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.midRow {
+  margin-top: 0.18rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.target {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.bounds {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  margin-top: 0.42rem;
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(29, 27, 24, 0.09);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 70ms linear;
+}
+
+.fillConfirming {
+  background: rgba(138, 107, 71, 0.55);
+}
+
+.fillActive {
+  background: var(--color-accent-bronze);
+}
+
+.hint {
+  margin: 0.36rem 0 0;
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}

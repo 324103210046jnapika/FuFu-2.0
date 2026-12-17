@@ -1,0 +1,31 @@
+.overlay {
+  position: fixed;
+  left: 76px;
+  bottom: 58px;
+  z-index: var(--z-modal);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(250, 248, 243, 0.94);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass-md);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.25rem 1.25rem;
+  pointer-events: none;
+}
+
+.title {
+  grid-column: 1 / -1;
+  color: var(--accent-bronze-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.val {
+  color: var(--color-text-primary);
+  text-align: right;
+}

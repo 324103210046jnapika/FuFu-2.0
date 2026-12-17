@@ -1,0 +1,65 @@
+body {
+  background-color: var(--color-bg-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(184, 156, 120, 0.25);
+  color: var(--color-text-primary);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-bronze);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+/* Soft gallery daylight atmosphere */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(65% 48% at 50% 0%, rgba(255, 253, 248, 0.72) 0%, rgba(245, 241, 234, 0) 72%),
+    radial-gradient(45% 40% at 85% 85%, rgba(218, 206, 188, 0.28) 0%, rgba(245, 241, 234, 0) 72%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 27, 24, 0.16);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 27, 24, 0.28);
+}
